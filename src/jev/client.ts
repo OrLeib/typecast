@@ -22,7 +22,8 @@ export class JevHttpError extends Error {
 const IMAGES_HEADER = "TypeSafe-Danger-Zone-Images";
 
 export const JEV_DEFAULT_BASE_URL = "https://api.typesafe.ai";
-export const JEV_DEFAULT_MODEL = "jev-latest";
+/** Pinned rather than `jev-latest`: confidences shift between versions, and the pick line is only checked on this one. */
+export const JEV_DEFAULT_MODEL = "jev-1.16.0";
 /** USD per million input tokens at Jev list price; output tokens are free. */
 export const JEV_INPUT_PRICE_PER_MILLION = 0.042;
 

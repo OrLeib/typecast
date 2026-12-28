@@ -243,7 +243,7 @@ ${BASE_STYLE}
       ece: "Expected Calibration Error: the average gap between how sure Jev said it was and how often it was actually right. 0 is perfect; 0.05 means about 5 points off.",
       latency: "Median time for one decision, including the round trip to Jev's API.",
       cost: "Jev bills only the text sent to it (input tokens). Its answer is free.",
-      version: "The exact Jev version that answered. Typecast asks for jev-latest, and the API reports which version that was.",
+      version: "The exact Jev version that answered. Typecast asks for one pinned version, so its answers don't shift on their own.",
       variant: "The wording sent to Jev: the question plus a one-line description of each category. Typecast tries different wordings and keeps the one that scores best on briefs it was never tuned on.",
       route: "One decision: one brief sent to Jev once. Each brief was routed more than once, because Jev's numbers can shift slightly between calls."
     }[key];

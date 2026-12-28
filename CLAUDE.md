@@ -85,7 +85,9 @@ Rules the checks can't enforce:
 
 ## Jev API (verify against https://docs.typesafe.ai before relying on details)
 - `POST {base}/v1/systemone`, `Authorization: Bearer $TYPESAFE_API_KEY`.
-- Body: `{ model: "jev-latest", state: string|object, questions: { [id]: { type, instructions, criteria } } }`.
+- Body: `{ model: "jev-1.16.0", state: string|object, questions: { [id]: { type, instructions, criteria } } }`.
+- `JEV_DEFAULT_MODEL` pins `jev-1.16.0`; `jev-latest` still answered as `jev-1.14.0` on 2026-12-28.
+  Before moving the pin, score `test` and `hard`, check the pick line and the sample boxes, and delete the shootout run's `home-stories.json` before `bake-home`, which would otherwise keep the old version's answers.
 - Types: `choice` (criteria = { optionId: description }, 1–255 options),
   `score` (2–10 ordered levels), `noul` (yes/no), `box` (where something is in an image; no criteria).
   The client parses all four.

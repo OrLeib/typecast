@@ -27,9 +27,9 @@ The same request asks a yes/no check per category, so a pick comes with its reas
 
 ## Results
 
-On 240 held-out briefs, never tuned against, 3 runs each (`jev-1.14.0`):
+On 240 held-out briefs, never tuned against, 3 runs each (`jev-1.16.0`):
 
-| 602 / 604 | 113 / 116 | 204ms | $0.032 |
+| 661 / 661 | 54 / 59 | 197ms | $0.032 |
 |:---:|:---:|:---:|:---:|
 | confident picks were the right model | unsure routes had the right model in the top two | median time to route a brief | per 1,000 routes |
 
@@ -38,15 +38,14 @@ On 240 held-out briefs, never tuned against, 3 runs each (`jev-1.14.0`):
 
 | Held out | Accuracy | ECE | Log-loss | Confident misses | p50 | p95 |
 |---|---|---|---|---|---|---|
-| `test` | 100% | 0.030 | 0.029 | 0 | 204ms | 273ms |
-| `hard` | 91.9% | 0.046 | 0.209 | 2 | 205ms | 319ms |
+| `test` | 100% | 0.005 | 0.004 | 0 | 196ms | 259ms |
+| `hard` | 95.6% | 0.038 | 0.109 | 0 | 199ms | 290ms |
 
 `test` was written blind to the briefs we iterate on.
 `hard` hides its deciding cue, so a keyword baseline that scores 85-88% elsewhere gets 9% on it.
-Against the original prompt, the current one lifts `hard` from 83.1% to about 92% and confident misses from 5.7 to under 1 per run (McNemar p = 0.003).
-The two confident misses are one brief that sits on the 85% line, wrong in two of three runs.
-The checks flipped no brief's majority choice on either set and added about 3ms; they are why a route now costs $0.032, not $0.026.
-A route's own check agreed with it 96% of the time on `test` and 84% on `hard`; when it doesn't, the demo shows no reason at all.
+Against the original prompt, the current one lifts `hard` from 90.6% to 95.6% and confident misses from 4 to 0 per run (8 briefs gained, 2 lost, McNemar p = 0.11).
+The checks turned no brief from right to wrong or back on either set, though on `hard` they raised log-loss slightly (0.105 to 0.109); they are why a route costs $0.032, not $0.026.
+A route's own check agreed with it 98% of the time on `test` and 86% on `hard`; when it doesn't, the demo shows no reason at all.
 </details>
 
 ### Does routing make better images?
@@ -54,7 +53,7 @@ A route's own check agreed with it 96% of the time on `test` and 84% on `hard`; 
 Ten briefs, each rendered by all five local models with the same prompt and seed.
 Jev, blind to which model made which, picked the routed model's image 7 times, the default's twice (chance is 2).
 A second look is less kind: scoring each image alone on a rubric (brief, style, craft, and text when asked for) gave the routed model the highest overall score 4 times and the default 3, and the top-scoring image was the pick on 7 of 10.
-A small sample of briefs routing was tuned on, judged by Jev rather than people: a signal, not proof.
+A small sample of briefs routing was tuned on, judged by Jev (`jev-1.14.0`) rather than people: a signal, not proof.
 
 <p align="center">
   <picture>
